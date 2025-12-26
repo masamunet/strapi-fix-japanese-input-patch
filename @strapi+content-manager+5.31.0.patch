@@ -1,0 +1,28 @@
+diff --git a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/BlocksInput/BlocksContent.js b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/BlocksInput/BlocksContent.js
+index 02798ac..8f241e7 100644
+--- a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/BlocksInput/BlocksContent.js
++++ b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/BlocksInput/BlocksContent.js
+@@ -452,6 +452,9 @@ const BlocksContent = ({ placeholder, ariaLabelId })=>{
+         }
+     };
+     const handleKeyDown = (event)=>{
++        if (event.nativeEvent.isComposing) {
++            return;
++        }
+         // Find the right block-specific handlers for enter and backspace key presses
+         switch(event.key){
+             case 'Enter':
+diff --git a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/BlocksInput/BlocksContent.mjs b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/BlocksInput/BlocksContent.mjs
+index ed0e24b..759a5b7 100644
+--- a/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/BlocksInput/BlocksContent.mjs
++++ b/node_modules/@strapi/content-manager/dist/admin/pages/EditView/components/FormInputs/BlocksInput/BlocksContent.mjs
+@@ -431,6 +431,9 @@ const BlocksContent = ({ placeholder, ariaLabelId })=>{
+         }
+     };
+     const handleKeyDown = (event)=>{
++        if (event.nativeEvent.isComposing) {
++            return;
++        }
+         // Find the right block-specific handlers for enter and backspace key presses
+         switch(event.key){
+             case 'Enter':
